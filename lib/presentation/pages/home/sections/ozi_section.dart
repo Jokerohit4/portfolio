@@ -1,6 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:nimbus/presentation/layout/adaptive.dart';
-import 'package:nimbus/presentation/pages/ozi/ozi_detail_page.dart';
+import 'package:nimbus/presentation/routes/router.dart';
 import 'package:nimbus/presentation/widgets/nimbus_info_section.dart';
 import 'package:nimbus/presentation/widgets/spaces.dart';
 import 'package:nimbus/values/values.dart';
@@ -159,9 +160,7 @@ class _OziSectionState extends State<OziSection>
 
   Widget _buildCTA(BuildContext context) {
     return ElevatedButton(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const OziDetailPage()),
-      ),
+      onPressed: () => AutoRouter.of(context).push(const OziDetailRoute()),
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primaryColor,
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),

@@ -21,6 +21,12 @@ abstract class _$AppRouter extends RootStackRouter {
         child: HomePage(),
       );
     },
+    OziDetailRoute.name: (routeData) {
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const OziDetailPage(),
+      );
+    },
     PhoolGobhiRoute.name: (routeData) {
       return AutoRoutePage<dynamic>(
         routeData: routeData,
@@ -40,6 +46,20 @@ class HomeRoute extends PageRouteInfo<void> {
         );
 
   static const String name = 'HomeRoute';
+
+  static const PageInfo<void> page = PageInfo<void>(name);
+}
+
+/// generated route for
+/// [OziDetailPage]
+class OziDetailRoute extends PageRouteInfo<void> {
+  const OziDetailRoute({List<PageRouteInfo>? children})
+      : super(
+          OziDetailRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'OziDetailRoute';
 
   static const PageInfo<void> page = PageInfo<void>(name);
 }

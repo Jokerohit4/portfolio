@@ -1,9 +1,13 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:nimbus/presentation/layout/adaptive.dart';
 import 'package:nimbus/presentation/pages/ozi/ozi_charts.dart';
+import 'package:nimbus/presentation/routes/router.dart';
 import 'package:nimbus/values/values.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 
+/// Ozi case study. Has its own URL (/ozi) so it can be linked from a CV.
+@RoutePage()
 class OziDetailPage extends StatelessWidget {
   const OziDetailPage({Key? key}) : super(key: key);
 
@@ -17,6 +21,18 @@ class OziDetailPage extends StatelessWidget {
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
+        ),
+        // Opened directly at /ozi there is nothing to pop, so go home instead.
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            final router = context.router;
+            if (router.canPop()) {
+              router.maybePop();
+            } else {
+              router.replaceAll([const HomeRoute()]);
+            }
+          },
         ),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         elevation: 0,

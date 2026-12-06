@@ -43,6 +43,8 @@ jobs:
           cp build/web/index.html build/web/404.html
           mkdir -p build/web/phool-gobhi
           cp build/web/index.html build/web/phool-gobhi/index.html
+          mkdir -p build/web/ozi
+          cp build/web/index.html build/web/ozi/index.html
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
